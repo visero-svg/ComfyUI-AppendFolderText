@@ -1,4 +1,3 @@
-# ComfyUI_castom_nodes
 # ComfyUI-AppendFolderText
 
 Набор кастомных нод для **ComfyUI**, предназначенный для автоматической пакетной обработки папок с фотографиями (включая **Sony RAW `.arw`**, `.jpg`, `.png`, `.webp`), генерации ключевых слов через VLM (например, `OllamaVision` / `Qwen-VL`) и сохранения результатов:
