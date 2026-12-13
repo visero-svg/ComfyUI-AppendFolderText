@@ -1,0 +1,391 @@
+{
+  "id": "2d48676f-6802-417c-a91e-2cc01154f77d",
+  "revision": 0,
+  "last_node_id": 11,
+  "last_link_id": 32,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "OllamaVision",
+      "pos": [
+        480.4448908919688,
+        -186.35172836239943
+      ],
+      "size": [
+        349.39754918674214,
+        296.11571726361376
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "OllamaVision"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "description",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            28
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Проанализируй изображение и напиши строго от 10 до 15 ключевых слов (тегов) на русском языке через запятую, описывающих объекты, стиль, освещение и атмосферу. Не пиши никаких вступлений, нумерации или пояснений, только сами слова через запятую.",
+        "disable",
+        "http://127.0.0.1:11434",
+        "qwen2.5vl:7b",
+        5,
+        "text",
+        1390430759,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "query": "Проанализируй изображение и напиши строго от 10 до 15 ключевых слов (тегов) на русском языке через запятую, описывающих объекты, стиль, освещение и атмосферу. Не пиши никаких вступлений, нумерации или пояснений, только сами слова через запятую.",
+        "debug": "disable",
+        "url": "http://127.0.0.1:11434",
+        "model": "qwen2.5vl:7b",
+        "keep_alive": 5,
+        "format": "text",
+        "seed": 1390430759,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 4,
+      "type": "AppendTextToFolderFile",
+      "pos": [
+        868.8419012660416,
+        97.60570566700663
+      ],
+      "size": [
+        378.2636474609375,
+        166
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "AppendTextToFolderFile"
+      },
+      "inputs": [
+        {
+          "name": "filename",
+          "type": "STRING",
+          "link": 31
+        },
+        {
+          "label": "keywords",
+          "name": "keywords",
+          "type": "STRING",
+          "link": 28
+        },
+        {
+          "name": "source_folder",
+          "type": "STRING",
+          "link": 32
+        },
+        {
+          "name": "output_dir",
+          "type": "STRING",
+          "widget": {
+            "name": "output_dir"
+          },
+          "link": 16
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "saved_path",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "C:\\AI_Coder\\output",
+        true,
+        "C:\\AI_Coder\\exiftool.exe"
+      ],
+      "widgets_values_named": {
+        "output_dir": "C:\\AI_Coder\\output",
+        "write_metadata": true,
+        "exiftool_path": "C:\\AI_Coder\\exiftool.exe"
+      }
+    },
+    {
+      "id": 6,
+      "type": "Text String",
+      "pos": [
+        -374.4777339170606,
+        -52.23601109878557
+      ],
+      "size": [
+        400,
+        162
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Text String"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "TEXT",
+          "type": "STRING",
+          "links": [
+            16,
+            29
+          ]
+        },
+        {
+          "name": "TEXT_B",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "n:\\Фотографии 2026\\6 Киржач август\\",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "text": "n:\\Фотографии 2026\\6 Киржач август\\",
+        "text_b": "",
+        "text_c": "",
+        "text_d": "",
+        "text_e": "",
+        "text_f": "",
+        "text_g": "",
+        "text_h": "",
+        "text_i": "",
+        "text_j": "",
+        "text_k": "",
+        "text_l": "",
+        "text_m": "",
+        "text_n": "",
+        "text_o": "",
+        "text_p": "",
+        "text_q": "",
+        "text_r": "",
+        "text_s": "",
+        "text_t": "",
+        "text_u": "",
+        "text_v": "",
+        "text_w": "",
+        "text_x": ""
+      }
+    },
+    {
+      "id": 7,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+        78.85255783098626,
+        97.60570566700653
+      ],
+      "size": [
+        276.3515228271484,
+        106
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScaleToTotalPixels"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "widgets_values": [
+        "nearest-exact",
+        1,
+        1
+      ],
+      "widgets_values_named": {
+        "upscale_method": "nearest-exact",
+        "megapixels": 1,
+        "resolution_steps": 1
+      }
+    },
+    {
+      "id": 11,
+      "type": "FolderImageIterator",
+      "pos": [
+        25.52226608293941,
+        -139.0576987520924
+      ],
+      "size": [
+        329.6818145751953,
+        146
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "FolderImageIterator"
+      },
+      "inputs": [
+        {
+          "name": "folder_path",
+          "type": "STRING",
+          "widget": {
+            "name": "folder_path"
+          },
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            30
+          ]
+        },
+        {
+          "name": "filename",
+          "type": "STRING",
+          "links": [
+            31
+          ]
+        },
+        {
+          "name": "folder_path",
+          "type": "STRING",
+          "links": [
+            32
+          ]
+        }
+      ],
+      "widgets_values": [
+        "n:\\Фотографии 2026\\7 Шоссе Энтузиастов 7",
+        26,
+        "increment"
+      ],
+      "widgets_values_named": {
+        "folder_path": "n:\\Фотографии 2026\\7 Шоссе Энтузиастов 7",
+        "index": 26,
+        "control_after_generate": "increment"
+      }
+    }
+  ],
+  "links": [
+    [
+      12,
+      7,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      6,
+      0,
+      4,
+      3,
+      "STRING"
+    ],
+    [
+      28,
+      2,
+      0,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      29,
+      6,
+      0,
+      11,
+      0,
+      "STRING"
+    ],
+    [
+      30,
+      11,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      31,
+      11,
+      1,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      32,
+      11,
+      2,
+      4,
+      2,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.9487171000000014,
+      "offset": [
+        188.66940490016293,
+        337.1440537413404
+      ]
+    },
+    "frontendVersion": "1.61.13"
+  },
+  "version": 0.4
+}
